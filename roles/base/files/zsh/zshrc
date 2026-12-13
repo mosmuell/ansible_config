@@ -137,7 +137,8 @@ autoload -U history-search-end
 # PROMPT=$'%B%F{green}%n@%m%f:%b%F{blue}%~%f %F{#FFB52E}${vcs_info_msg_0_}%f\n$ '
 
 export SHELL="/bin/zsh"
-export TERM="alacritty"
+# Inside tmux, keep tmux's own TERM (default-terminal: tmux-256color)
+[[ -z "$TMUX" ]] && export TERM="alacritty"
 eval "$(starship init zsh)"
 
 #Go path
